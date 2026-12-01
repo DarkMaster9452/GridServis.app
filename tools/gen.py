@@ -312,6 +312,30 @@ PLAN_COSKORO_KRATKY = '''      <article class="plan plan--coskoro" aria-labelled
         </div>
       </article>'''
 
+# Ikony pre sekciu „Dosť bolo“ (domov). Vlastné SVG, nič sa nesťahuje zvonka.
+def _ik(cesta):
+    return ('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" '
+            'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + cesta + '</svg>')
+
+IK_ZOSIT = _ik('<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M10 8h5M10 12h5"/>')
+IK_EXCEL = _ik('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>')
+IK_SMS   = _ik('<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>')
+IK_KALK  = _ik('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>')
+IK_ZAKAZKA = _ik('<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/>')
+IK_AUTO  = _ik('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><path d="M7.5 13h.01M16.5 13h.01"/>')
+IK_DOKLAD = _ik('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')
+IK_PC    = _ik('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>')
+IK_GRAF  = _ik('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>')
+
+
+def skrt(ikona, stary):
+    """Jeden problém: ikona a text, ktorý sa pri scrollovaní preškrtne."""
+    return ('''      <li class="skrt__r">
+        <span class="skrt__ik">%s</span><span class="skrt__t"><s>%s</s></span>
+      </li>''' % (ikona, stary))
+
+
 
 index = head('index.html', 'ZNACKA — program na správu autoservisu',
              'Zákazky, zákazníci, sklad dielov, cenník prác, faktúry a štatistiky pre autoservis. Windows program s predplatným, vyskúšajte demo zadarmo.',
@@ -332,18 +356,50 @@ index = head('index.html', 'ZNACKA — program na správu autoservisu',
   </div>
 </section>
 
+<section class="sec skrt mriezka" aria-labelledby="skrt-h">
+  <div class="wrap">
+    <header class="shead">
+      <h2 id="skrt-h">Dosť bolo papierov a zošitov</h2>
+      <p>Poznáte to z každej dielne.</p>
+    </header>
+    <ul class="skrt__zoz">
+''' + skrt(IK_ZOSIT, 'Zákazky v zošite a na lístkoch') + skrt(IK_SMS, '„Čo sme na tom aute robili minule?“') + skrt(IK_EXCEL, 'Excel a ručné sčítavanie tržieb') + '''
+    </ul>
+    <div class="skrt__spoj" aria-hidden="true"><i></i></div>
+    <div class="skrt__res">
+      <span class="skrt__stitok">Riešenie</span>
+      <div class="skrt__logo">LOGO</div>
+      <h3 class="skrt__res-t">Celý servis v jednom programe.</h3>
+      <p class="skrt__res-p">Od príjmu auta po faktúru. Nič sa nehľadá a nič sa nedopočítava ručne.</p>
+      <ul class="skrt__cip">
+        <li>''' + IK_ZAKAZKA + '''<span>Zákazky</span></li>
+        <li>''' + IK_AUTO + '''<span>História áut</span></li>
+        <li>''' + IK_DOKLAD + '''<span>Doklady</span></li>
+        <li>''' + IK_GRAF + '''<span>Tržby</span></li>
+      </ul>
+      <p class="skrt__lok">''' + IK_PC + '''<span>Beží lokálne len na vašom PC. Dáta zostávajú u vás.</span></p>
+      <div class="row">
+        ''' + dl_btn('Vyskúšať demo', 'btn--pri btn--lg') + buy_btn('Cenník', 'btn--gh btn--lg') + '''
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
-    <div class="tri">
+    <div class="tri tri--karty">
       <div class="tri__i">
+        <span class="tri__ik">''' + IK_ZAKAZKA + '''</span>
         <h3>Zákazka drží všetko pokope</h3>
         <p>Zákazník, auto, popis závady, vykonané úkony, vymenené diely, fotky a cena. Nič nehľadáte po zošitoch a esemeskách.</p>
       </div>
       <div class="tri__i">
+        <span class="tri__ik">''' + IK_AUTO + '''</span>
         <h3>História auta na jeden klik</h3>
         <p>Pri každom vozidle vidíte, čo sa na ňom robilo minule. Podľa ŠPZ alebo VIN nájdete zákazku spred roka za pár sekúnd.</p>
       </div>
       <div class="tri__i">
+        <span class="tri__ik">''' + IK_DOKLAD + '''</span>
         <h3>Doklady sa vytlačia samé</h3>
         <p>Zákazkový list a faktúra v PDF s rozpisom prác a dielov. Hodinovú sadzbu, DPH aj číslovanie si nastavíte raz.</p>
       </div>
@@ -357,15 +413,16 @@ index = head('index.html', 'ZNACKA — program na správu autoservisu',
       <h2>Čo je v programe</h2>
       <p>Sedem obrazoviek, ktoré pokrývajú bežný deň v dielni.</p>
     </header>
-    <div class="mods">
-      <a class="mod" href="funkcie.html#zakazky"><b>Zákazky</b><span>Zoznam s filtrami podľa stavu, vyhľadávanie podľa mena, ŠPZ aj čísla zákazky, export do CSV.</span></a>
-      <a class="mod" href="funkcie.html#detail"><b>Detail zákazky</b><span>Údaje o aute vrátane VIN, termín objednania, fotky, história vozidla, tlač dokladov.</span></a>
-      <a class="mod" href="funkcie.html#zakaznici"><b>Zákazníci</b><span>Karty zákazníkov s autami, počtom zákaziek, útratou a označením pravidelných.</span></a>
-      <a class="mod" href="funkcie.html#sklad"><b>Sklad</b><span>Diely s katalógovým číslom, umiestnením v regáli, nákupnou a predajnou cenou aj maržou.</span></a>
-      <a class="mod" href="funkcie.html#cennik-prac"><b>Cenník prác</b><span>Úkony rozdelené do kategórií s normohodinami. Cena práce sa počíta zo sadzby dielne.</span></a>
-      <a class="mod" href="funkcie.html#statistiky"><b>Štatistiky</b><span>Tržby po mesiacoch, pomer práce a dielov, rozdelenie zákaziek podľa stavu, najčastejšie značky.</span></a>
-      <a class="mod" href="funkcie.html#nastavenia"><b>Nastavenia</b><span>Údaje dielne do hlavičky dokladov, hodinová sadzba, IBAN, splatnosť, DPH a číslovanie.</span></a>
-    </div>
+    <ol class="prog">
+      <li class="prog__r"><span class="prog__n">1</span><div><b>Zákazky</b><span>Zoznam s filtrami podľa stavu, vyhľadávanie podľa mena, ŠPZ aj čísla zákazky, export do CSV.</span></div></li>
+      <li class="prog__r"><span class="prog__n">2</span><div><b>Detail zákazky</b><span>Údaje o aute vrátane VIN, termín objednania, fotky, história vozidla, tlač dokladov.</span></div></li>
+      <li class="prog__r"><span class="prog__n">3</span><div><b>Zákazníci</b><span>Karty zákazníkov s autami, počtom zákaziek, útratou a označením pravidelných.</span></div></li>
+      <li class="prog__r"><span class="prog__n">4</span><div><b>Sklad</b><span>Diely s katalógovým číslom, umiestnením v regáli, nákupnou a predajnou cenou aj maržou.</span></div></li>
+      <li class="prog__r"><span class="prog__n">5</span><div><b>Cenník prác</b><span>Úkony rozdelené do kategórií s normohodinami. Cena práce sa počíta zo sadzby dielne.</span></div></li>
+      <li class="prog__r"><span class="prog__n">6</span><div><b>Štatistiky</b><span>Tržby po mesiacoch, pomer práce a dielov, rozdelenie zákaziek podľa stavu, najčastejšie značky.</span></div></li>
+      <li class="prog__r"><span class="prog__n">7</span><div><b>Nastavenia</b><span>Údaje dielne do hlavičky dokladov, hodinová sadzba, IBAN, splatnosť, DPH a číslovanie.</span></div></li>
+    </ol>
+    <p class="prog__viac"><a class="link" href="funkcie.html">Všetky funkcie podrobne</a></p>
   </div>
 </section>
 
