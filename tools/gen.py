@@ -356,22 +356,30 @@ index = head('index.html', 'ZNACKA — program na správu autoservisu',
   </div>
 </section>
 
-<section class="sec skrt" aria-labelledby="skrt-h">
+<section class="sec skrt mriezka" aria-labelledby="skrt-h">
   <div class="wrap">
     <header class="shead">
       <h2 id="skrt-h">Dosť bolo papierov a zošitov</h2>
       <p>Poznáte to z každej dielne.</p>
     </header>
     <ul class="skrt__zoz">
-''' + skrt(IK_ZOSIT, 'Zákazky v zošite') + skrt(IK_SMS, '„Čo sme na tom aute robili minule?“') + skrt(IK_EXCEL, 'Excel a ručné sčítavanie') + skrt(IK_KALK, 'Tržby dopočítavané na konci mesiaca') + '''
+''' + skrt(IK_ZOSIT, 'Zákazky v zošite a na lístkoch') + skrt(IK_SMS, '„Čo sme na tom aute robili minule?“') + skrt(IK_EXCEL, 'Excel a ručné sčítavanie tržieb') + '''
     </ul>
-    <div class="skrt__pop" role="note">
+    <div class="skrt__spoj" aria-hidden="true"><i></i></div>
+    <div class="skrt__res">
+      <span class="skrt__stitok">Riešenie</span>
       <div class="skrt__logo">LOGO</div>
-      <p class="skrt__pop-t"><b>Aha, GridServis toto rieši.</b></p>
-      <p class="skrt__pop-p">Zákazky, história áut, doklady aj tržby na jednom mieste. Nič sa nehľadá a nič sa nedopočítava ručne.</p>
+      <h3 class="skrt__res-t">Celý servis v jednom programe.</h3>
+      <p class="skrt__res-p">Od príjmu auta po faktúru. Nič sa nehľadá a nič sa nedopočítava ručne.</p>
+      <ul class="skrt__cip">
+        <li>''' + IK_ZAKAZKA + '''<span>Zákazky</span></li>
+        <li>''' + IK_AUTO + '''<span>História áut</span></li>
+        <li>''' + IK_DOKLAD + '''<span>Doklady</span></li>
+        <li>''' + IK_GRAF + '''<span>Tržby</span></li>
+      </ul>
       <p class="skrt__lok">''' + IK_PC + '''<span>Beží lokálne len na vašom PC. Dáta zostávajú u vás.</span></p>
       <div class="row">
-        ''' + dl_btn('Vyskúšať demo', 'btn--pri') + buy_btn('Cenník', 'btn--gh') + '''
+        ''' + dl_btn('Vyskúšať demo', 'btn--pri btn--lg') + buy_btn('Cenník', 'btn--gh btn--lg') + '''
       </div>
     </div>
   </div>
