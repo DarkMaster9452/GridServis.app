@@ -457,24 +457,31 @@
     });
   }
   /* ---------------- preškrtnuté problémy v sekcii „Dosť bolo“ ----------------
-     Riadky sa preškrtnú, až keď sa objavia na obrazovke. Bez JavaScriptu
-     (alebo bez IntersectionObserver) sú rovno preškrtnuté. */
+     Problémy sa preškrtnú jeden po druhom, až keď sa objavia na obrazovke,
+     a potom vyskočí okno s riešením. Bez JavaScriptu (alebo bez
+     IntersectionObserver) je všetko rovno preškrtnuté a okno viditeľné. */
   var skrtRiadky = document.querySelectorAll('.skrt__r');
-  if (skrtRiadky.length) {
+  var skrtOkno = document.querySelector('.skrt__pop');
+  if (skrtRiadky.length && skrtOkno) {
     document.documentElement.classList.add('js');
+    var spusti = function () {
+      Array.prototype.forEach.call(skrtRiadky, function (r, i) {
+        r.style.setProperty('--d', (i * 0.7) + 's');
+        r.classList.add('v');
+      });
+      /* Okno sa ukáže, až keď je preškrtnutý posledný problém. */
+      setTimeout(function () { skrtOkno.classList.add('v'); },
+        ((skrtRiadky.length - 1) * 700) + 1300);
+    };
     if ('IntersectionObserver' in window) {
-      /* Riadky sa preškrtávajú postupne, jeden po druhom. */
       var pozoruj = new IntersectionObserver(function (zaznamy) {
         if (!zaznamy.some(function (z) { return z.isIntersecting; })) { return; }
         pozoruj.disconnect();
-        Array.prototype.forEach.call(skrtRiadky, function (r, i) {
-          r.style.setProperty('--d', (i * 0.8) + 's');
-          r.classList.add('v');
-        });
+        spusti();
       }, { threshold: 0.5 });
       pozoruj.observe(skrtRiadky[0]);
     } else {
-      Array.prototype.forEach.call(skrtRiadky, function (r) { r.classList.add('v'); });
+      spusti();
     }
   }
 })();

@@ -325,16 +325,15 @@ IK_KALK  = _ik('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8
 IK_ZAKAZKA = _ik('<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/>')
 IK_AUTO  = _ik('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><path d="M7.5 13h.01M16.5 13h.01"/>')
 IK_DOKLAD = _ik('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')
+IK_PC    = _ik('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>')
 IK_GRAF  = _ik('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>')
 
 
-def skrt(ikona, stary, nova_ikona, novy, popis):
-    """Jeden riadok: starý spôsob (preškrtne sa) a čo ho nahradí v programe."""
+def skrt(ikona, stary):
+    """Jeden problém: ikona a text, ktorý sa pri scrollovaní preškrtne."""
     return ('''      <li class="skrt__r">
-        <div class="skrt__old"><span class="skrt__ik">%s</span><span class="skrt__t"><s>%s</s></span></div>
-        <span class="skrt__sip" aria-hidden="true">&rarr;</span>
-        <div class="skrt__new"><span class="skrt__ik">%s</span><span><b>%s</b>%s</span></div>
-      </li>''' % (ikona, stary, nova_ikona, novy, popis))
+        <span class="skrt__ik">%s</span><span class="skrt__t"><s>%s</s></span>
+      </li>''' % (ikona, stary))
 
 
 
@@ -361,11 +360,20 @@ index = head('index.html', 'ZNACKA — program na správu autoservisu',
   <div class="wrap">
     <header class="shead">
       <h2 id="skrt-h">Dosť bolo papierov a zošitov</h2>
-      <p>Toto všetko v dielni zbytočne zdržuje. V programe to nahradí jedna zákazka.</p>
+      <p>Poznáte to z každej dielne.</p>
     </header>
     <ul class="skrt__zoz">
-''' + skrt(IK_ZOSIT, 'Zákazky v zošite', IK_ZAKAZKA, 'Jedna zákazka', ' drží zákazníka, auto, úkony, diely, fotky aj cenu.') + skrt(IK_SMS, '„Čo sme na tom aute robili minule?“', IK_AUTO, 'História auta', ' podľa ŠPZ alebo VIN na jeden klik.') + skrt(IK_EXCEL, 'Excel a ručné sčítavanie', IK_DOKLAD, 'Doklady zo zákazky', ' &ndash; zákazkový list, faktúra aj štítok na kľúče sa vytlačia samé.') + skrt(IK_KALK, 'Tržby dopočítavané na konci mesiaca', IK_GRAF, 'Štatistiky', ' tržieb po mesiacoch sú hotové bez kalkulačky.') + '''
+''' + skrt(IK_ZOSIT, 'Zákazky v zošite') + skrt(IK_SMS, '„Čo sme na tom aute robili minule?“') + skrt(IK_EXCEL, 'Excel a ručné sčítavanie') + skrt(IK_KALK, 'Tržby dopočítavané na konci mesiaca') + '''
     </ul>
+    <div class="skrt__pop" role="note">
+      <div class="skrt__logo">LOGO</div>
+      <p class="skrt__pop-t"><b>Aha, GridServis toto rieši.</b></p>
+      <p class="skrt__pop-p">Zákazky, história áut, doklady aj tržby na jednom mieste. Nič sa nehľadá a nič sa nedopočítava ručne.</p>
+      <p class="skrt__lok">''' + IK_PC + '''<span>Beží lokálne len na vašom PC. Dáta zostávajú u vás.</span></p>
+      <div class="row">
+        ''' + dl_btn('Vyskúšať demo', 'btn--pri') + buy_btn('Cenník', 'btn--gh') + '''
+      </div>
+    </div>
   </div>
 </section>
 
