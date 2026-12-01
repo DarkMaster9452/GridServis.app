@@ -312,6 +312,31 @@ PLAN_COSKORO_KRATKY = '''      <article class="plan plan--coskoro" aria-labelled
         </div>
       </article>'''
 
+# Ikony pre sekciu „Dosť bolo“ (domov). Vlastné SVG, nič sa nesťahuje zvonka.
+def _ik(cesta):
+    return ('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" '
+            'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + cesta + '</svg>')
+
+IK_ZOSIT = _ik('<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M10 8h5M10 12h5"/>')
+IK_EXCEL = _ik('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>')
+IK_SMS   = _ik('<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>')
+IK_KALK  = _ik('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>')
+IK_ZAKAZKA = _ik('<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/>')
+IK_AUTO  = _ik('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><path d="M7.5 13h.01M16.5 13h.01"/>')
+IK_DOKLAD = _ik('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')
+IK_GRAF  = _ik('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>')
+
+
+def skrt(ikona, stary, nova_ikona, novy, popis):
+    """Jeden riadok: starý spôsob (preškrtne sa) a čo ho nahradí v programe."""
+    return ('''      <li class="skrt__r">
+        <div class="skrt__old"><span class="skrt__ik">%s</span><span class="skrt__t"><s>%s</s></span></div>
+        <span class="skrt__sip" aria-hidden="true">&rarr;</span>
+        <div class="skrt__new"><span class="skrt__ik">%s</span><span><b>%s</b>%s</span></div>
+      </li>''' % (ikona, stary, nova_ikona, novy, popis))
+
+
 
 index = head('index.html', 'ZNACKA — program na správu autoservisu',
              'Zákazky, zákazníci, sklad dielov, cenník prác, faktúry a štatistiky pre autoservis. Windows program s predplatným, vyskúšajte demo zadarmo.',
@@ -329,6 +354,18 @@ index = head('index.html', 'ZNACKA — program na správu autoservisu',
   </div>
   <div class="wrap hero__shot">
     ''' + shot('prehlad.png', 'Úvodná obrazovka programu ZNACKA s prehľadom zákaziek a tržieb', 'shot--hero') + '''
+  </div>
+</section>
+
+<section class="sec skrt" aria-labelledby="skrt-h">
+  <div class="wrap">
+    <header class="shead">
+      <h2 id="skrt-h">Dosť bolo papierov a zošitov</h2>
+      <p>Toto všetko v dielni zbytočne zdržuje. V programe to nahradí jedna zákazka.</p>
+    </header>
+    <ul class="skrt__zoz">
+''' + skrt(IK_ZOSIT, 'Zákazky v zošite', IK_ZAKAZKA, 'Jedna zákazka', ' drží zákazníka, auto, úkony, diely, fotky aj cenu.') + skrt(IK_SMS, '„Čo sme na tom aute robili minule?“', IK_AUTO, 'História auta', ' podľa ŠPZ alebo VIN na jeden klik.') + skrt(IK_EXCEL, 'Excel a ručné sčítavanie', IK_DOKLAD, 'Doklady zo zákazky', ' &ndash; zákazkový list, faktúra aj štítok na kľúče sa vytlačia samé.') + skrt(IK_KALK, 'Tržby dopočítavané na konci mesiaca', IK_GRAF, 'Štatistiky', ' tržieb po mesiacoch sú hotové bez kalkulačky.') + '''
+    </ul>
   </div>
 </section>
 

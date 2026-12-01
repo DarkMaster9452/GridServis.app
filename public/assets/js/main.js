@@ -456,4 +456,25 @@
       setTimeout(function () { location.href = 'cennik.html'; }, 300);
     });
   }
+  /* ---------------- preškrtnuté problémy v sekcii „Dosť bolo“ ----------------
+     Riadky sa preškrtnú, až keď sa objavia na obrazovke. Bez JavaScriptu
+     (alebo bez IntersectionObserver) sú rovno preškrtnuté. */
+  var skrtRiadky = document.querySelectorAll('.skrt__r');
+  if (skrtRiadky.length) {
+    document.documentElement.classList.add('js');
+    if ('IntersectionObserver' in window) {
+      /* Riadky sa preškrtávajú postupne, jeden po druhom. */
+      var pozoruj = new IntersectionObserver(function (zaznamy) {
+        if (!zaznamy.some(function (z) { return z.isIntersecting; })) { return; }
+        pozoruj.disconnect();
+        Array.prototype.forEach.call(skrtRiadky, function (r, i) {
+          r.style.setProperty('--d', (i * 0.8) + 's');
+          r.classList.add('v');
+        });
+      }, { threshold: 0.5 });
+      pozoruj.observe(skrtRiadky[0]);
+    } else {
+      Array.prototype.forEach.call(skrtRiadky, function (r) { r.classList.add('v'); });
+    }
+  }
 })();
