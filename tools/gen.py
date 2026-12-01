@@ -387,16 +387,19 @@ index = head('index.html', 'ZNACKA — program na správu autoservisu',
 
 <section class="sec">
   <div class="wrap">
-    <div class="tri">
+    <div class="tri tri--karty">
       <div class="tri__i">
+        <span class="tri__ik">''' + IK_ZAKAZKA + '''</span>
         <h3>Zákazka drží všetko pokope</h3>
         <p>Zákazník, auto, popis závady, vykonané úkony, vymenené diely, fotky a cena. Nič nehľadáte po zošitoch a esemeskách.</p>
       </div>
       <div class="tri__i">
+        <span class="tri__ik">''' + IK_AUTO + '''</span>
         <h3>História auta na jeden klik</h3>
         <p>Pri každom vozidle vidíte, čo sa na ňom robilo minule. Podľa ŠPZ alebo VIN nájdete zákazku spred roka za pár sekúnd.</p>
       </div>
       <div class="tri__i">
+        <span class="tri__ik">''' + IK_DOKLAD + '''</span>
         <h3>Doklady sa vytlačia samé</h3>
         <p>Zákazkový list a faktúra v PDF s rozpisom prác a dielov. Hodinovú sadzbu, DPH aj číslovanie si nastavíte raz.</p>
       </div>

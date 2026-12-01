@@ -164,6 +164,10 @@ b,strong{font-weight:640;color:var(--ink)}
 .tri__i{padding-top:24px;border-top:2px solid var(--ink)}
 .tri__i h3{margin-bottom:.5em}
 .tri__i p{margin:0;color:var(--mut);font-size:.96rem}
+.tri--karty .tri__i{padding:28px 26px 30px;border:1px solid var(--line-2);border-top:1px solid var(--line-2);border-radius:var(--r-l);background:#fff;box-shadow:var(--sh);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tri--karty .tri__i:hover{transform:translateY(-3px);border-color:var(--acc-line);box-shadow:var(--sh-l)}
+.tri__ik{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;border-radius:14px;background:var(--acc-soft);border:1px solid var(--acc-line);color:var(--acc)}
+.tri__ik svg{width:28px;height:28px}
 
 /* ---------- moduly ---------- */
 .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:14px}
