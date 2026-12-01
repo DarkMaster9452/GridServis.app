@@ -175,6 +175,19 @@ b,strong{font-weight:640;color:var(--ink)}
 .mod:hover{text-decoration:none;background:var(--acc-soft);border-color:var(--acc-line)}
 .mod b{display:block;margin-bottom:7px;font-size:1.02rem;font-weight:640;letter-spacing:-.015em}
 .mod span{display:block;color:var(--mut);font-size:.93rem;line-height:1.6}
+/* „Čo je v programe“: obyčajný číslovaný zoznam, nič sa nedá kliknúť */
+.prog{list-style:none;margin:0 auto;padding:0 clamp(18px,3vw,36px);max-width:1000px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-l);box-shadow:var(--sh);
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:clamp(28px,5vw,64px)}
+.prog__r{display:flex;gap:16px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line);cursor:default}
+.prog__r:nth-child(4),.prog__r:nth-child(7){border-bottom:0}
+.prog__n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:650;font-size:.88rem;margin-top:2px}
+.prog__r b{display:block;margin-bottom:4px;font-size:1.03rem}
+.prog__r span:not(.prog__n){display:block;color:var(--mut);font-size:.93rem;line-height:1.6}
+.prog__viac{margin:26px 0 0;text-align:center}
+@media (max-width:760px){
+  .prog{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+  .prog__r:nth-child(4){border-bottom:1px solid var(--line)}
+}
 
 /* ---------- striedavé bloky ---------- */
 .alt{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(34px,5vw,76px);align-items:center}
