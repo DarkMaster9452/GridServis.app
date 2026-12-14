@@ -29,6 +29,12 @@ MAX_PC = 10
 # Po spustení: VIAC_PC = True tu aj na Verceli, texty nižšie sa prepnú samé.
 VIAC_PC = False
 
+# Predaj plnej verzie cez web. Kým je False, platené plány v cenníku sú
+# zamknuté (namiesto platby je výzva napísať súkromne) a server ich
+# neprijme. Demo za 0 € ostáva dostupné. Po opätovnom spustení:
+# PREDAJ = True tu aj PREDAJ=1 na Verceli (api/checkout.js).
+PREDAJ = False
+
 ROCNE_MESACNE = CENY['mesiac'] * 12          # 239,88 € — rok platený po mesiacoch
 USPORA = ROCNE_MESACNE - CENY['rok']         # 39,89 € — zľava pri ročnom predplatnom
 MESACNE_Z_ROCNEHO = CENY['rok'] / 12         # 16,67 € — koľko vyjde mesiac pri ročnom
@@ -231,6 +237,13 @@ def platba_btn(plan, text, cls='btn--pri btn--lg'):
 
     Pri platených plánoch je nad tlačidlom povinný súhlas so stratou práva
     na odstúpenie; demo za 0 € ho nepotrebuje, nič sa pri ňom neplatí."""
+    if plan != 'demo' and not PREDAJ:
+        return ('<div class="pay pay--zamknute">\n'
+                '  <p class="zamok"><b>Objednávky cez web sú zatiaľ zatvorené.</b>'
+                ' Plnú verziu radšej vybavujem súkromne &mdash; napíšte mi'
+                ' a dohodneme sa.</p>\n'
+                '  <a class="btn %s" data-mail="objednavka" href="kontakt.html">Napísať súkromne</a>\n'
+                '</div>') % cls
     return ('<form class="pay" method="post" action="/api/checkout">\n'
             '  <input type="hidden" name="plan" value="%s">\n'
             + ('  <input type="hidden" name="pocitace" value="1" data-pocitace>\n' if plan != 'demo' else '') +

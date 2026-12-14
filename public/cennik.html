@@ -107,15 +107,10 @@
         </div>
         <p class="plan__price"><b data-cena="rok" data-zaklad="199.99" data-dalsi="99.99">199,99 €</b><span>/ rok</span></p>
         <p class="plan__per" data-per="rok">Vychádza na 16,67 € mesačne. Dvanásť mesačných platieb by stálo 239,88 €.</p>
-<form class="pay" method="post" action="/api/checkout">
-  <input type="hidden" name="plan" value="rok">
-  <input type="hidden" name="pocitace" value="1" data-pocitace>
-  <label class="suhlas">
-    <input type="checkbox" name="suhlas" value="1" required>
-    <span>Súhlasím so začatím sťahovania programu ihneď po zaplatení a beriem na vedomie, že tým <b>strácam právo na odstúpenie od zmluvy do 14 dní</b>. <a href="obchodne-podmienky.html#odstupenie">Prečítať poučenie</a></span>
-  </label>
-  <button class="btn btn--pri btn--lg btn--full" type="submit">Predplatiť na rok</button>
-</form>
+<div class="pay pay--zamknute">
+  <p class="zamok"><b>Objednávky cez web sú zatiaľ zatvorené.</b> Plnú verziu radšej vybavujem súkromne &mdash; napíšte mi a dohodneme sa.</p>
+  <a class="btn btn--pri btn--lg btn--full" data-mail="objednavka" href="kontakt.html">Napísať súkromne</a>
+</div>
       </article>
       <article class="plan">
         <div class="plan__head">
@@ -124,15 +119,10 @@
         </div>
         <p class="plan__price"><b data-cena="mesiac" data-zaklad="19.99" data-dalsi="9.99">19,99 €</b><span>/ mesiac</span></p>
         <p class="plan__per" data-per="mesiac">Za rok to je 239,88 €, teda o 39,89 € viac ako ročné predplatné.</p>
-<form class="pay" method="post" action="/api/checkout">
-  <input type="hidden" name="plan" value="mesiac">
-  <input type="hidden" name="pocitace" value="1" data-pocitace>
-  <label class="suhlas">
-    <input type="checkbox" name="suhlas" value="1" required>
-    <span>Súhlasím so začatím sťahovania programu ihneď po zaplatení a beriem na vedomie, že tým <b>strácam právo na odstúpenie od zmluvy do 14 dní</b>. <a href="obchodne-podmienky.html#odstupenie">Prečítať poučenie</a></span>
-  </label>
-  <button class="btn btn--gh btn--lg btn--full" type="submit">Predplatiť na mesiac</button>
-</form>
+<div class="pay pay--zamknute">
+  <p class="zamok"><b>Objednávky cez web sú zatiaľ zatvorené.</b> Plnú verziu radšej vybavujem súkromne &mdash; napíšte mi a dohodneme sa.</p>
+  <a class="btn btn--gh btn--lg btn--full" data-mail="objednavka" href="kontakt.html">Napísať súkromne</a>
+</div>
       </article>
       <article class="plan plan--coskoro" aria-labelledby="coskoro-nadpis">
         <div class="plan__rozmazane" aria-hidden="true">
