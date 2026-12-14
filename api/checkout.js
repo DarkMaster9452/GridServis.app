@@ -30,6 +30,15 @@ module.exports = async function (req, res) {
     return;
   }
 
+  /* Predaj plnej verzie cez web je zamknutý, kým nie je PREDAJ=1.
+     Demo za 0 € ostáva dostupné. Zámok je aj na serveri, aby sa nedal
+     obísť odoslaním formulára mimo stránky (gen.py: PREDAJ). */
+  if (p.obdobie && process.env.PREDAJ !== '1') {
+    if (chceJson(req)) { res.status(403).json({ chyba: 'Objednávky cez web sú zatiaľ zatvorené. Napíšte mi súkromne.' }); return; }
+    res.redirect(303, p.spat + '?chyba=predaj');
+    return;
+  }
+
   /* Digitálny obsah sa sprístupní hneď po zaplatení, takže kupujúci musí
      pri platených plánoch výslovne odsúhlasiť, že tým stráca právo na
      odstúpenie do 14 dní (§ 19 ods. 1 zákona č. 108/2024 Z. z.).

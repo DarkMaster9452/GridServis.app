@@ -190,6 +190,8 @@
       text = 'Platba bola zrušená a nič sa nestrhlo. Skúsiť znova môžete kedykoľvek.';
     } else if (dovod.get('chyba') === 'brana') {
       text = 'Platobná brána zatiaľ nie je nastavená. Napíšte mi a objednávku vybavíme e-mailom.';
+    } else if (dovod.get('chyba') === 'predaj') {
+      text = 'Objednávky cez web sú zatiaľ zatvorené. Plnú verziu vybavujem súkromne, napíšte mi.';
     } else if (dovod.get('chyba') === 'suhlas') {
       text = 'Bez zaškrtnutého súhlasu so začatím sťahovania sa objednávka' +
         ' založiť nedá. Zaškrtnite políčko nad tlačidlom a skúste to znova.';

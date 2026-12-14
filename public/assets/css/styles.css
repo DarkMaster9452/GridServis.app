@@ -230,6 +230,8 @@ b,strong{font-weight:640;color:var(--ink)}
 /* Tlačidlá do pokladne sú formuláre, aby fungovali aj bez JavaScriptu. */
 .pay{margin:0;display:block}
 .pay .btn--full{width:100%}
+.pay--zamknute{display:flex;flex-direction:column;gap:12px}
+.pay--zamknute .zamok{margin:0;padding:12px 14px;border:1px solid var(--warn-line);border-radius:var(--r);background:var(--warn-bg);color:var(--warn-ink);font-size:.9rem;line-height:1.55}
 .plan .pay{margin-top:0}
 /* Povinný súhlas so stratou práva na odstúpenie. Musí byť vidieť ešte pred
    kliknutím na tlačidlo, preto stojí nad ním a nie v drobnom pod ním. */
