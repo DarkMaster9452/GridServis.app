@@ -490,3 +490,15 @@ b,strong{font-weight:640;color:var(--ink)}
 .plans--kratke{margin-top:10px}
 .plans--kratke .plan__per{min-height:3.2em}
 .plans__pod{margin-top:26px;gap:26px}
+
+/* čakací zoznam (formulár namiesto platby, kým je predaj zatvorený) */
+.cakaren{gap:12px}
+.cak-pole{display:grid;gap:6px}
+.cak-pole span{color:var(--mut);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.cak-pole input[type=email]{font:inherit;padding:.7em .9em;border:1px solid var(--line-2);border-radius:11px;background:var(--bg);color:var(--ink);width:100%}
+.cak-pole input[type=email]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.cak-suhlas{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.5;color:var(--ink-2)}
+.cak-suhlas input{margin-top:.25em;flex:none}
+.cak-skryte{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cak-stav{margin:0;font-size:.9rem;line-height:1.5;color:var(--ok)}
+.cak-stav.je-chyba{color:#b42318}

@@ -191,7 +191,7 @@
     } else if (dovod.get('chyba') === 'brana') {
       text = 'Platobná brána zatiaľ nie je nastavená. Napíšte mi a objednávku vybavíme e-mailom.';
     } else if (dovod.get('chyba') === 'predaj') {
-      text = 'Objednávky cez web sú zatiaľ zatvorené. Plnú verziu vybavujem súkromne, napíšte mi.';
+      text = 'Objednávky cez web sú zatiaľ zatvorené. Zanechajte e-mail v zozname čakateľov v cenníku, alebo mi napíšte.';
     } else if (dovod.get('chyba') === 'suhlas') {
       text = 'Bez zaškrtnutého súhlasu so začatím sťahovania sa objednávka' +
         ' založiť nedá. Zaškrtnite políčko nad tlačidlom a skúste to znova.';
@@ -487,4 +487,38 @@
       spusti();
     }
   }
+  /* ---------------- čakací zoznam ----------------
+     Formulár nahrádza platbu, kým je predaj zatvorený (api/ucet/[akcia].js). */
+  document.querySelectorAll('form[data-cakaren]').forEach(function (f) {
+    var stav = f.querySelector('.cak-stav');
+    function hlas(t, chyba) {
+      stav.textContent = t;
+      stav.hidden = !t;
+      stav.classList.toggle('je-chyba', !!chyba);
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hlas('');
+      var email = f.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { hlas('Zadajte platný e-mail.', true); f.email.focus(); return; }
+      if (!f.suhlas.checked) { hlas('Zaškrtnite súhlas, inak vás do zoznamu nepridám.', true); f.suhlas.focus(); return; }
+      var tl = f.querySelector('button[type=submit]');
+      tl.disabled = true;
+      fetch('/api/ucet/cakaren', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email: email, suhlas: true, web: f.web.value })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.ok) {
+          hlas('Hotovo, ste v zozname. Poslal som vám potvrdenie na ' + email + '.');
+          f.email.value = ''; f.suhlas.checked = false;
+        } else {
+          hlas(d.chyba || 'Zapísanie sa nepodarilo. Skúste to znova.', true);
+        }
+      }).catch(function () {
+        hlas('Spojenie zlyhalo. Skúste to znova.', true);
+      }).then(function () { tl.disabled = false; });
+    });
+  });
+
 })();
