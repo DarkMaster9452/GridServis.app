@@ -26,6 +26,11 @@
      POST portal      { kod }                 → odkaz do Stripe portálu
      POST zmazat-ucet                         → zmaže účet (prepojenia, kódy)
      POST odhlasit                            → zmaže cookie
+     POST cakaren     { email, suhlas, web }
+                      → čakací zoznam na spustenie predaja (tabuľka cakaren,
+                        tools/cakaren.sql); potvrdenie príde e-mailom
+     GET  cakaren-odhlasit?e=<email>&p=<podpis>
+                      → odhlásenie jedným klikom (riadok sa zmaže)
      POST odstupenie  { meno, email, zmluva, poznamka }
                       → odstúpenie od zmluvy (§ 20a zákona č. 108/2024 Z. z.),
                         bez prihlásenia; potvrdenie príde e-mailom */
@@ -33,7 +38,7 @@
 var crypto = require('crypto');
 var { sql, riadok } = require('../_db');
 var { stripe, adresaWebu, nastavene } = require('../_stripe');
-var { otpBlok, tlacidlo, obalka, odosli, nadpis, kontaktKarta } = require('../_email-vzhlad');
+var { otpBlok, tlacidlo, obalka, odosli, nadpis, odsek, kontaktKarta } = require('../_email-vzhlad');
 
 var COOKIE = 'gs_ucet';
 var COOKIE_OAUTH = 'gs_ucet_oauth';
@@ -544,6 +549,107 @@ async function odstupenie(req, res) {
   res.status(200).json({ ok: true, cislo: cislo, cas: kedy });
 }
 
+/* ---------- čakací zoznam na spustenie predaja ----------
+   Ukladá sa len e-mail a čas súhlasu. IP sa neukladá, slúži len na krátkodobé
+   obmedzenie pokusov v pamäti funkcie. Odhlasovací odkaz je podpísaný HMAC.
+   Odpoveď je rovnaká, či už e-mail v zozname bol alebo nie. */
+
+var CAK_OKNO_MS = 10 * 60 * 1000;
+var CAK_NAJVIAC = 5;
+var cakPokusy = new Map(); // ip -> pole časov
+
+function cakPrilisVela(req) {
+  var ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'neznama';
+  var teraz = Date.now();
+  var casy = (cakPokusy.get(ip) || []).filter(function (t) { return teraz - t < CAK_OKNO_MS; });
+  casy.push(teraz);
+  cakPokusy.set(ip, casy);
+  if (cakPokusy.size > 500) {
+    cakPokusy.forEach(function (v, k) {
+      if (!v.some(function (t) { return teraz - t < CAK_OKNO_MS; })) cakPokusy.delete(k);
+    });
+  }
+  return casy.length > CAK_NAJVIAC;
+}
+
+function cakPodpis(email) { return hmac('cakaren|' + email); }
+
+function cakStranka(res, stav, nadpisTxt, text) {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.status(stav).send('<!doctype html><html lang="sk"><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+    '<title>' + esc(nadpisTxt) + ' — GridServis</title>' +
+    '<body style="font-family:system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.2rem;color:#0d1117;line-height:1.6">' +
+    '<h1 style="font-size:1.5rem">' + esc(nadpisTxt) + '</h1><p>' + esc(text) + '</p>' +
+    '<p><a href="/" style="color:#2563eb">Späť na web</a></p></body></html>');
+}
+
+async function cakarenOdhlasit(req, res) {
+  var email = String((req.query && req.query.e) || '').trim().toLowerCase().slice(0, 200);
+  if (!JE_EMAIL.test(email) || !rovnake(cakPodpis(email), String((req.query && req.query.p) || ''))) {
+    cakStranka(res, 400, 'Odkaz nie je platný', 'Odhlasovací odkaz je poškodený alebo neúplný. Napíšte na ' + PODPORA + ' a zo zoznamu vás vyradím.');
+    return;
+  }
+  await riadok('DELETE FROM cakaren WHERE email = $1 RETURNING email', [email]);
+  cakStranka(res, 200, 'Odhlásenie hotové', 'E-mail som zo zoznamu čakateľov vymazal. Už vám nič nepošlem.');
+}
+
+async function cakaren(req, res) {
+  var u = telo(req);
+  /* pasca na roboty — skryté pole vyplní len robot */
+  if (u.web) { res.status(200).json({ ok: true }); return; }
+
+  var email = String(u.email || '').trim().toLowerCase().slice(0, 200);
+  if (!JE_EMAIL.test(email)) {
+    res.status(400).json({ ok: false, chyba: 'Zadajte platný e-mail.' });
+    return;
+  }
+  if (u.suhlas !== true && u.suhlas !== 'true' && u.suhlas !== 'on') {
+    res.status(400).json({ ok: false, chyba: 'Bez zaškrtnutého súhlasu vás do zoznamu nepridám.' });
+    return;
+  }
+  if (cakPrilisVela(req)) {
+    res.status(429).json({ ok: false, chyba: 'Skúšate to príliš často. Skúste to o pár minút.' });
+    return;
+  }
+  if (!RESEND) {
+    res.status(503).json({ ok: false, chyba: 'Zoznam teraz nefunguje. Napíšte na ' + PODPORA + '.' });
+    return;
+  }
+
+  await riadok(
+    `INSERT INTO cakaren (email) VALUES ($1)
+     ON CONFLICT (email) DO UPDATE SET suhlas_cas = now() RETURNING email`, [email]);
+
+  var odkaz = adresaWebu(req) + '/api/ucet/cakaren-odhlasit?e=' + encodeURIComponent(email) + '&p=' + cakPodpis(email);
+  try {
+    await posliEmail({
+      to: [email],
+      subject: 'Ste v zozname čakateľov — GridServis',
+      headers: { 'List-Unsubscribe': '<' + odkaz + '>' },
+      html: obalka('Ste v zozname čakateľov',
+        h1('Ste v zozname', 'čakateľov') +
+        odsek('Ďakujem, že ste zanechali e-mail. Keď sa predaj cez web otvorí, ozvem sa vám jedným e-mailom. Nič iné vám neposielam a nič vás nezaväzuje.') +
+        odsek('Ak ste sa prihlásili omylom alebo si to rozmyslíte, <a href="' + esc(odkaz) + '" style="color:#2563eb;">odhláste sa jedným klikom</a>.') +
+        kontaktKarta('Otázky?'),
+        '', PODPORA),
+      text: 'Ste v zozname čakateľov na GridServis. Keď sa predaj cez web otvorí, ozvem sa vám jedným e-mailom.\n\n' +
+        'Odhlásenie jedným klikom: ' + odkaz + '\nOtázky: ' + PODPORA
+    });
+    await posliEmail({
+      to: [PODPORA],
+      reply_to: email,
+      subject: 'Nový čakateľ — GridServis',
+      html: obalka('Nový čakateľ', h1('Nový', 'čakateľ') + odsek(esc(email)), '', PODPORA),
+      text: 'Nový čakateľ: ' + email
+    });
+  } catch (e) {
+    /* zápis prebehol, chýba len e-mail; používateľovi to nehlásime ako chybu */
+    console.error('cakaren: email', e.message);
+  }
+  res.status(200).json({ ok: true });
+}
+
 module.exports = async function (req, res) {
   noveCookies = [];
   res.setHeader('Cache-Control', 'no-store');
@@ -568,6 +674,8 @@ module.exports = async function (req, res) {
       res.status(200).json({ ok: true });
       return;
     }
+    if (akcia === 'cakaren' && post) { await cakaren(req, res); return; }
+    if (akcia === 'cakaren-odhlasit' && req.method === 'GET') { await cakarenOdhlasit(req, res); return; }
     if (akcia === 'odstupenie' && post) { await odstupenie(req, res); return; }
     if (akcia === 'poziadat' && post) { await poziadat(req, res); return; }
     if (akcia === 'overit' && post) { await overit(req, res); return; }

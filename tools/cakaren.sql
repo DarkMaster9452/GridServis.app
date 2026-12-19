@@ -1,4 +1,4 @@
--- Čakací zoznam na spustenie predaja (api/cakaren.js).
+-- Čakací zoznam na spustenie predaja (api/ucet/[akcia].js).
 -- Spustiť raz pod vlastníkom databázy (nie pod web_klient).
 -- Odstránenie: DROP TABLE cakaren;
 

@@ -488,7 +488,7 @@
     }
   }
   /* ---------------- čakací zoznam ----------------
-     Formulár nahrádza platbu, kým je predaj zatvorený (api/cakaren.js). */
+     Formulár nahrádza platbu, kým je predaj zatvorený (api/ucet/[akcia].js). */
   document.querySelectorAll('form[data-cakaren]').forEach(function (f) {
     var stav = f.querySelector('.cak-stav');
     function hlas(t, chyba) {
@@ -504,7 +504,7 @@
       if (!f.suhlas.checked) { hlas('Zaškrtnite súhlas, inak vás do zoznamu nepridám.', true); f.suhlas.focus(); return; }
       var tl = f.querySelector('button[type=submit]');
       tl.disabled = true;
-      fetch('/api/cakaren', {
+      fetch('/api/ucet/cakaren', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email: email, suhlas: true, web: f.web.value })
