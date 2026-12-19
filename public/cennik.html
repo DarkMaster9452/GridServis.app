@@ -127,10 +127,14 @@
         </div>
         <p class="plan__price"><b data-cena="rok" data-zaklad="199.99" data-dalsi="99.99">199,99 €</b><span>/ rok</span></p>
         <p class="plan__per" data-per="rok">Vychádza na 16,67 € mesačne. Dvanásť mesačných platieb by stálo 239,88 €.</p>
-<div class="pay pay--zamknute">
-  <p class="zamok"><b>Objednávky cez web sú zatiaľ zatvorené.</b> Plnú verziu radšej vybavujem súkromne &mdash; napíšte mi a dohodneme sa.</p>
-  <a class="btn btn--pri btn--lg btn--full" data-mail="objednavka" href="kontakt.html">Napísať súkromne</a>
-</div>
+<form class="pay pay--zamknute cakaren" data-cakaren novalidate>
+  <p class="zamok"><b>Predaj cez web zatiaľ nezačal.</b> Zanechajte e-mail a ozvem sa vám jedným e-mailom, keď sa otvorí. Nič vás to nezaväzuje.</p>
+  <label class="cak-pole"><span>Váš e-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+  <label class="cak-suhlas"><input type="checkbox" name="suhlas" required><span>Súhlasím, že mi GridServis pošle e-mail, keď sa predaj otvorí. Súhlas môžem kedykoľvek odvolať. <a href="ochrana-sukromia.html#cakaren">Ochrana súkromia</a></span></label>
+  <label class="cak-skryte" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
+  <button class="btn btn--pri btn--lg btn--full" type="submit">Dať mi vedieť</button>
+  <p class="cak-stav" role="status" aria-live="polite" hidden></p>
+</form>
       </article>
       <article class="plan">
         <div class="plan__head">
@@ -139,10 +143,14 @@
         </div>
         <p class="plan__price"><b data-cena="mesiac" data-zaklad="19.99" data-dalsi="9.99">19,99 €</b><span>/ mesiac</span></p>
         <p class="plan__per" data-per="mesiac">Za rok to je 239,88 €, teda o 39,89 € viac ako ročné predplatné.</p>
-<div class="pay pay--zamknute">
-  <p class="zamok"><b>Objednávky cez web sú zatiaľ zatvorené.</b> Plnú verziu radšej vybavujem súkromne &mdash; napíšte mi a dohodneme sa.</p>
-  <a class="btn btn--gh btn--lg btn--full" data-mail="objednavka" href="kontakt.html">Napísať súkromne</a>
-</div>
+<form class="pay pay--zamknute cakaren" data-cakaren novalidate>
+  <p class="zamok"><b>Predaj cez web zatiaľ nezačal.</b> Zanechajte e-mail a ozvem sa vám jedným e-mailom, keď sa otvorí. Nič vás to nezaväzuje.</p>
+  <label class="cak-pole"><span>Váš e-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+  <label class="cak-suhlas"><input type="checkbox" name="suhlas" required><span>Súhlasím, že mi GridServis pošle e-mail, keď sa predaj otvorí. Súhlas môžem kedykoľvek odvolať. <a href="ochrana-sukromia.html#cakaren">Ochrana súkromia</a></span></label>
+  <label class="cak-skryte" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
+  <button class="btn btn--gh btn--lg btn--full" type="submit">Dať mi vedieť</button>
+  <p class="cak-stav" role="status" aria-live="polite" hidden></p>
+</form>
       </article>
       <article class="plan plan--coskoro" aria-labelledby="coskoro-nadpis">
         <div class="plan__rozmazane" aria-hidden="true">

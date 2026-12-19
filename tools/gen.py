@@ -242,12 +242,19 @@ def platba_btn(plan, text, cls='btn--pri btn--lg'):
     Pri platených plánoch je nad tlačidlom povinný súhlas so stratou práva
     na odstúpenie; demo za 0 € ho nepotrebuje, nič sa pri ňom neplatí."""
     if plan != 'demo' and not PREDAJ:
-        return ('<div class="pay pay--zamknute">\n'
-                '  <p class="zamok"><b>Objednávky cez web sú zatiaľ zatvorené.</b>'
-                ' Plnú verziu radšej vybavujem súkromne &mdash; napíšte mi'
-                ' a dohodneme sa.</p>\n'
-                '  <a class="btn %s" data-mail="objednavka" href="kontakt.html">Napísať súkromne</a>\n'
-                '</div>') % cls
+        return ('<form class="pay pay--zamknute cakaren" data-cakaren novalidate>\n'
+                '  <p class="zamok"><b>Predaj cez web zatiaľ nezačal.</b>'
+                ' Zanechajte e-mail a ozvem sa vám jedným e-mailom, keď sa otvorí.'
+                ' Nič vás to nezaväzuje.</p>\n'
+                '  <label class="cak-pole"><span>Váš e-mail</span>'
+                '<input type="email" name="email" autocomplete="email" required maxlength="200"></label>\n'
+                '  <label class="cak-suhlas"><input type="checkbox" name="suhlas" required>'
+                '<span>Súhlasím, že mi GridServis pošle e-mail, keď sa predaj otvorí. Súhlas môžem'
+                ' kedykoľvek odvolať. <a href="ochrana-sukromia.html#cakaren">Ochrana súkromia</a></span></label>\n'
+                '  <label class="cak-skryte" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>\n'
+                '  <button class="btn %s" type="submit">Dať mi vedieť</button>\n'
+                '  <p class="cak-stav" role="status" aria-live="polite" hidden></p>\n'
+                '</form>') % cls
     return ('<form class="pay" method="post" action="/api/checkout">\n'
             '  <input type="hidden" name="plan" value="%s">\n'
             + ('  <input type="hidden" name="pocitace" value="1" data-pocitace>\n' if plan != 'demo' else '') +
@@ -1273,6 +1280,9 @@ sukromie = head('ochrana-sukromia.html', 'Ochrana súkromia — ZNACKA',
       <li><b>Čo v účte vidíte:</b> údaje o vašich licenciách, počítačoch a platbách, ktoré už spracúvam kvôli licencii (pozri nižšie). Dáta z programu, IP adresy počítačov ani údaje o karte sa v účte nezobrazujú.</li>
       <li><b>Zmazanie účtu:</b> tlačidlom Zmazať účet v Mojom účte sa hneď zmaže prihlásenie, prepojenie s Google a rozpracované kódy. Licencia a doklady o platbách ostávajú, lebo sú potrebné na fungovanie programu a zákon vyžaduje ich uchovanie. O výmaz ostatných údajov môžete požiadať e-mailom.</li>
     </ul>
+
+    <h2 id="cakaren">Čakací zoznam</h2>
+    <p>Kým predaj cez web nie je otvorený, môžete zanechať e-mail. Spracúvam len e-mailovú adresu a čas, kedy ste dali súhlas. Použijem ich na jediný e-mail, keď sa predaj otvorí (a na potvrdenie, že ste v zozname). Právnym základom je váš súhlas podľa čl. 6 ods. 1 písm. a) GDPR, ktorý môžete kedykoľvek odvolať: odhlasovací odkaz je v každom e-maile a stačí aj správa na support@gridservis.app. Po odhlásení sa e-mail zo zoznamu hneď vymaže. Ak sa predaj neotvorí, zoznam zmažem najneskôr do dvoch rokov od vášho súhlasu.</p>
 
     <h2 id="odstupenie">Odstúpenie od zmluvy</h2>
     <p>Ak použijete formulár <a href="odstupenie.html">Odstúpiť od zmluvy tu</a>, spracúvam meno, e-mail, licenčný kód alebo číslo objednávky, poznámku a čas odoslania. Slúži to na vybavenie odstúpenia a potvrdenie, ktoré vám musím poslať podľa zákona o ochrane spotrebiteľa. Záznam uchovávam, kým možno uplatniť nároky z odstúpenia, najviac štyri roky.</p>
