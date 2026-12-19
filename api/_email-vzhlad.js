@@ -38,7 +38,9 @@ var HLAVICKY = {
   app: { cid: 'gridservis-app', subor: '_hlavicka-app.png', web: WEB + '/assets/img/email-spatna-vazba.png', vyska: 280 },
   mriezka: { cid: 'gridservis-hlavicka', subor: '_hlavicka.png', web: WEB + '/assets/img/email-hlavicka.png', vyska: 150 }
 };
-var MRIEZKA = WEB + '/assets/img/email-mriezka.png';
+/* Obsah je na jednofarebnom pozadí (bez obrázka s mriežkou): Gmail v tmavom režime
+   prefarbí text aj pozadie len vtedy, keď pozadie nie je obrázok. S obrázkom
+   zostalo pozadie biele a prefarbený text splynul s ním. */
 var MRIEZKA_MODRA = WEB + '/assets/img/email-mriezka-modra.png';
 /* Cesty k súborom musia byť v kóde doslovne — Vercel do funkcie pribalí len
    súbory, ktorých cestu vidí pri nasadení (premenná v ceste nestačí). */
@@ -244,7 +246,7 @@ function obalka(predmet, obsahHtml, webUrl, odpoved, moznosti) {   // webUrl sa 
     '\n<tr><td align="center" style="padding:32px 12px;">' +
     '\n  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="' + FARBY.bg + '" style="max-width:560px;background-color:' + FARBY.bg + ';border-radius:16px;overflow:hidden;font-family:' + FONT + ';color:' + FARBY.ink + ';">' +
     hlavicka(m.hlavicka) +
-    '\n    <tr><td background="' + MRIEZKA + '" bgcolor="' + FARBY.bg + '" style="background-color:' + FARBY.bg + ';background-image:url(\'' + MRIEZKA + '\');background-repeat:repeat;padding:34px 32px 8px;font-family:' + FONT + ';">' +
+    '\n    <tr><td bgcolor="' + FARBY.bg + '" style="background-color:' + FARBY.bg + ';padding:34px 32px 8px;font-family:' + FONT + ';">' +
     obsahHtml +
     '\n    </td></tr>' +
     paticka(odpoved) +
